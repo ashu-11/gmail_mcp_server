@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "gmail": {
+      "command": "node",
+      "args": ["/Users/ashutoshmishra/Downloads/gmail-mcp-server/src/server.js"]
+    }
+  }
+}

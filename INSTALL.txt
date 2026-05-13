@@ -1,0 +1,41 @@
+Gmail MCP server — install and connect Cursor
+==============================================
+
+1) Google Cloud project
+   - https://console.cloud.google.com/apis/library/gmail.googleapis.com → Enable Gmail API
+   - APIs & Services → OAuth consent screen → External (or Internal for Workspace) → add scopes:
+       .../auth/gmail.modify
+       .../auth/gmail.settings.basic
+   - Credentials → Create OAuth client ID
+       Recommended: Application type "Web application"
+       Authorized redirect URIs → add exactly:
+           http://127.0.0.1:4100/oauth2callback
+       Copy Client ID and Client Secret.
+   - If OAuth consent is in "Testing", add your Google account under Test users.
+
+2) Configure this folder
+   - Copy .env.example to .env and paste GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.
+   - Optional: set GMAIL_MCP_REDIRECT_URI if you use a different port (must match Cloud Console).
+
+3) Authorize Gmail (one-time)
+   From this directory run:
+       npm run auth
+   Complete the browser login. Tokens are saved under ~/.gmail-mcp/tokens.json unless GMAIL_MCP_TOKEN_PATH is set.
+
+4) Register the MCP server in Cursor
+   Cursor Settings → MCP → Add server. Example (adjust absolute path):
+
+   {
+     "mcpServers": {
+       "gmail": {
+         "command": "node",
+         "args": ["/Users/YOU/Downloads/gmail-mcp-server/src/server.js"]
+       }
+     }
+   }
+
+   .env is loaded from this project folder automatically (do not rely on working directory).
+
+5) Relaunch Cursor or reload MCP; run gmail_auth_status from the agent to verify.
+
+Security: never commit .env or tokens; keep OAuth client secret private.

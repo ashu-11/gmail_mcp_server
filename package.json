@@ -1,0 +1,22 @@
+{
+  "name": "gmail-mcp-server",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "stdio MCP server for Gmail (search, labels, archive, filters)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "auth": "node src/auth-cli.js",
+    "verify": "node src/verify.js"
+  },
+  "keywords": ["mcp", "gmail"],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "dotenv": "^17.4.2",
+    "google-auth-library": "^10.6.2",
+    "googleapis": "^171.4.0",
+    "open": "^11.0.0",
+    "zod": "^4.4.3"
+  }
+}
